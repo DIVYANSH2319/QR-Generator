@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Premium QR Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial, sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff00cc,#3333ff,#00ffcc,#ff6600);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+width:420px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px rgba(0,0,0,0.3);
+text-align:center;
+color:white;
+}
+
+h1{
+margin-bottom:20px;
+font-size:30px;
+}
+
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+font-size:16px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(90deg,#00ff99,#00ccff);
+color:black;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#qrcode{
+margin-top:25px;
+display:flex;
+justify-content:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔥 QR Generator</h1>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="text" id="phone" placeholder="Enter Phone">
+<input type="text" id="email" placeholder="Enter Email">
+<input type="text" id="city" placeholder="Enter City">
+
+<button onclick="generateQR()">Generate QR</button>
+
+<div id="qrcode"></div>
+
+</div>
+
+<script>
+
+function generateQR(){
+
+document.getElementById("qrcode").innerHTML="";
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+let email = document.getElementById("email").value;
+let city = document.getElementById("city").value;
+
+let data =
+"Name: " + name + "\n" +
+"Phone: " + phone + "\n" +
+"Email: " + email + "\n" +
+"City: " + city;
+
+new QRCode(document.getElementById("qrcode"),{
+text:data,
+width:220,
+height:220
+});
+
+}
+
+document.addEventListener("keypress",function(e){
+if(e.key==="Enter"){
+generateQR();
+}
+});
+
+</script>
+
+</body>
+</html>
